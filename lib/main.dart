@@ -57,24 +57,24 @@ class _MyHomePageState extends State<MyHomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+      // appBar: AppBar(
+      //   backgroundColor: Theme.of(context).colorScheme.inversePrimary,
 
-        title: Text("Flutter packt demo home page"),
-      ),
+      //   title: Text("Flutter packt demo home page"),
+      // ),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
             Text("Other Things/."),
-            Text(
-              'Your Fourtune is: ',
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-            ),
+
             Card(
-              child: Text(
-                '${_currentFortune}',
-                style: Theme.of(context).textTheme.headlineMedium,
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Text(
+                  '${_currentFortune}',
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
               ),
             ),
             ElevatedButton(
