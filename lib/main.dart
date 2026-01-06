@@ -33,7 +33,7 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
+  // int _counter = 0;
   String _currentFortune = "";
 
   final _fortuneList = [
@@ -44,16 +44,14 @@ class _MyHomePageState extends State<MyHomePage> {
     "Believe in yourself and all that you are.",
   ];
 
-  void _randomFunction() {
+  void _randomFortune() {
     var random = new Random();
     int fortune = random.nextInt(_fortuneList.length);
-    print(fortune);
-  }
-
-  void _incrementCounter() {
     setState(() {
-      _counter++;
+      _currentFortune = _fortuneList[fortune];
     });
+
+    print(_currentFortune);
   }
 
   @override
@@ -68,19 +66,29 @@ class _MyHomePageState extends State<MyHomePage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            Text('Your Fourtune is: '),
+            Text("Other Things/."),
             Text(
-              '${_fortuneList[_counter % _fortuneList.length]}',
-              style: Theme.of(context).textTheme.headlineMedium,
+              'Your Fourtune is: ',
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+            ),
+            Card(
+              child: Text(
+                '${_currentFortune}',
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
+            ),
+            ElevatedButton(
+              onPressed: _randomFortune,
+              child: Text("Get Fortune"),
             ),
           ],
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
-      ),
+      // floatingActionButton: FloatingActionButton(
+      //   onPressed: _randomFortune,
+      //   tooltip: 'Increment',
+      //   child: const Icon(Icons.add),
+      // ),
     );
   }
 }
