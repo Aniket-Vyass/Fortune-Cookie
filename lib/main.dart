@@ -66,7 +66,13 @@ class _MyHomePageState extends State<MyHomePage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            Text("Other Things/."),
+            Image.asset(
+              'assets/images/fortune-cookie.png',
+              width: 200,
+              height: 200,
+              fit: BoxFit.cover,
+            ),
+            Text("Your Fortune Cookie Says:"),
 
             Card(
               child: Padding(
