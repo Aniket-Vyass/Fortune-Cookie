@@ -1,9 +1,16 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:fortune_cookie/FortuneModels.dart';
+import 'package:provider/provider.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(
+    ChangeNotifierProvider(
+      create: (context) => FortuneModels(),
+      child: const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -33,22 +40,12 @@ class MyHomePage extends StatefulWidget {
 
 class _MyHomePageState extends State<MyHomePage>
     with SingleTickerProviderStateMixin {
-  String _currentFortune = "";
-
   // Animation controllers
   late AnimationController _controller;
   late Animation<double> _cookieRotation;
   late Animation<double> _cardRotation;
   late Animation<double> _scaleAnimation;
   late Animation<double> _glowAnimation;
-
-  final _fortuneList = [
-    "You will have a great day!",
-    "Success is on the horizon.",
-    "Happiness is a choice.",
-    "Adventure awaits you.",
-    "Believe in yourself and all that you are.",
-  ];
 
   @override
   void initState() {
@@ -102,23 +99,24 @@ class _MyHomePageState extends State<MyHomePage>
     super.dispose();
   }
 
-  void _randomFortune() {
-    // Start the animation
-    _controller.forward(from: 0);
+  // void _randomFortune() {
+  //   // Start the animation
+  //   _controller.forward(from: 0);
 
-    var random = Random();
-    int fortune = random.nextInt(_fortuneList.length);
-    setState(() {
-      _currentFortune = _fortuneList[fortune];
-      print("State change : $_currentFortune");
-    });
+  //   var random = Random();
+  //   int fortune = random.nextInt(_fortuneList.length);
+  //   setState(() {
+  //     _currentFortune = _fortuneList[fortune];
+  //     print("State change : $_currentFortune");
+  //   });
 
-    print(_currentFortune);
-  }
+  //   print(_currentFortune);
+  // }
 
   @override
   Widget build(BuildContext context) {
     print("Building the widget tree");
+    final fortune = Provider.of<FortuneModels>(context);
     return Scaffold(
       body: Container(
         decoration: BoxDecoration(
@@ -219,9 +217,9 @@ class _MyHomePageState extends State<MyHomePage>
                     constraints: BoxConstraints(minWidth: 300),
                     padding: const EdgeInsets.all(20.0),
                     child: Text(
-                      _currentFortune.isEmpty
+                      fortune.currentFortune.isEmpty
                           ? 'Press the button!'
-                          : _currentFortune,
+                          : fortune.currentFortune,
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         fontSize: 18,
@@ -234,7 +232,7 @@ class _MyHomePageState extends State<MyHomePage>
               SizedBox(height: 30),
               // Elevated button with hover effect
               ElevatedButton(
-                onPressed: _randomFortune,
+                onPressed: () => fortune.getNewFortune(),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.deepPurple,
                   foregroundColor: Colors.white,
